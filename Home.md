@@ -19,4 +19,4 @@
 *Note that there is also a [NES emulator named nes++](https://sourceforge.net/projects/nespp/), but it is a different project. I chose to use that name in analogy with [my MegaDrive++ project](https://github.com/SukkoPera/MegaDrivePlusPlus), and since the emulator hasn't been update in a while, no confusion should arise.*
 
 
-If you are interested to mod your console with MegaDrive++, please proceed to the [[Installation]] page!
+If you are interested to mod your console with NES++, please proceed to the [[Installation]] page!
