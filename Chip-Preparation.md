@@ -7,8 +7,8 @@ This procedure is very easy to carry out. Actually, it takes more time to read t
 1. **Download the Arduino IDE** (latest **stable** version from https://www.arduino.cc/en/Main/Software) and install it.
 3. **Download the NES++ sketch** and save it in a directory with the same name in your Arduino sketch folder. If you have no such folder, run the Arduino IDE once and it will be created.
 4. **Select _Open_** from the _File_ menu and navigate to where you saved NES++.
-5. Make sure that the type of board in the _Tools_ menu corresponds to the actual baord you are using.
-6. **Connect your chip** through USB.
+5. Make sure that the type of board in the _Tools_ menu corresponds to the actual board you are using.
+6. **Connect your board** through USB.
 7. **Select _Upload_** from the _Sketch_ menu.
 
 If no errors show up, your board is ready!
