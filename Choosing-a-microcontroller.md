@@ -81,7 +81,7 @@ The connection layout is derived from that of the Seb/D4s mod, so that **if you 
                     \_______________________/
 ```
 
-### Arduino Nano
+#### Arduino Nano
 ```
                                  +-----+
                     +------------| USB |------------+
@@ -107,32 +107,39 @@ The connection layout is derived from that of the Seb/D4s mod, so that **if you 
                     +-------------------------------+
 ```
 
-### Arduino Pro Mini
+#### Arduino Pro Mini
+
+Arduino Pro Mini does not have an onboard USB <-> Serial converter, so you will have to use an external one (or ICSP) to program it. That's what the pins on the top are meant for.
+
+Be careful with the position of the A4/A5 pins! You can remap them in the code to pins 7/8 if you prefer.
+
+**WARNING: You MUST use the 5V/16MHz version!**
+
 ```
 		                  D0   D1   RST
 		   GND  GND  VCC  RX   TX   /DTR
-        +--------------------------------+
-        |  [ ]  [ ]  [ ]  [ ]  [ ]  [ ]  |
-        |              FTDI              |
-    D1  | [ ]1/TX                 RAW[ ] |    
-    D0  | [ ]0/RX                 GND[ ] |    
-        | [ ]RST        SCL/A5[ ] RST[ ] |   C6
-        | [ ]GND        SDA/A4[ ] VCC[ ] |    
-    D2  | [ ]2/INT0    ___         A3[ ] |   C3
-    D3  |~[ ]3/INT1   /   \        A2[ ] |   C2
-    D4  | [ ]4       /PRO  \       A1[ ] |   C1
-    D5  |~[ ]5       \ MINI/       A0[ ] |   C0
-    D6  |~[ ]6        \___/    SCK/13[ ] |   B5
-    D7  | [ ]7          A7[ ] MISO/12[ ] |   B4
-    B0  | [ ]8          A6[ ] MOSI/11[ ]~|   B3
-    B1  |~[ ]9                  SS/10[ ]~|   B2
-        |           [RST-BTN]            |    
-        +--------------------------------+  
+                +--------------------------------+
+                |  [ ]  [ ]  [ ]  [ ]  [ ]  [ ]  |
+                |              FTDI              |
+                | [ ]1/TX                 RAW[ ] |    
+                | [ ]0/RX                 GND[X] | GND   
+                | [ ]RST        SCL/A5[X] RST[ ] | A5 = JP1/2 (Language)
+                | [ ]GND        SDA/A4[X] VCC[X] | A4 = JP3/4 (Video Mode), VCC = +5V
+ Pad Port Pin 7 | [X]2/INT0    ___         A3[X] | Reset In
+ Pad Port Pin 3 |~[X]3/INT1   /   \        A2[X] | Reset Out
+ Pad Port Pin 4 | [X]4       /PRO  \       A1[X] | Pad Port Pin 2
+ Pad Port Pin 6 |~[X]5       \ MINI/       A0[X] | Pad Port Pin 1
+ Pad Port Pin 9 |~[X]6        \___/    SCK/13[ ] | (Built-in LED)
+                | [ ]7          A7[ ] MISO/12[ ] |
+                | [ ]8          A6[ ] MOSI/11[X]~| LED Blue
+        LED Red |~[X]9                  SS/10[X]~| LED Green
+                |           [RST-BTN]            |    
+                +--------------------------------+  
 ```
 
-### Standalone ATmega168/328
+#### Standalone ATmega168/328
 
-To use this you will have to set the fuses so that it runs on the internal 8 MHz clock.
+To use this you will have to set the fuses so that it runs on the internal 8 MHz clock. Also note that you **MUST** connect both grounds (pins 8 and 22) and both VCCs (pins 7 and 20).
 
 ```
                     ,-----_-----.
@@ -143,7 +150,7 @@ To use this you will have to set the fuses so that it runs on the internal 8 MHz
      Pad Port Pin 3 |5   3 A1 24| Pad Port Pin 2
      Pad Port Pin 4 |6   4 A0 23| Pad Port Pin 1
                 +5V |7        22| GND
-                GND |8        21| +5V
+                GND |8        21|
                     |9        20| +5V
                     |10    13 19| (Built-in LED)
      Pad Port Pin 6 |11  5 12 18|
