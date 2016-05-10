@@ -50,6 +50,36 @@ The connection layout is derived from that of the Seb/D4s mod, so that **if you 
 ### Full Arduino Board
 **On a full Arduino board all features are supported**.
 
+```
+                    +----[PWR]-------------------| USB |--+
+                    |                            +-----+  |
+                    |         GND/RST2  [ ][ ]            |
+                    |       MOSI2/SCK2  [ ][ ]  A5/SCL[ ] |
+                    |          5V/MISO2 [ ][ ]  A4/SDA[ ] |
+                    |                             AREF[ ] |
+                    |                              GND[ ] |
+                    | [ ]N/C                    SCK/13[ ] | (Built-in LED)
+                    | [ ]IOREF                 MISO/12[ ] |
+                    | [ ]RST                   MOSI/11[X]~| LED Blue
+                    | [ ]3V3    +---+               10[X]~| LED Green
+                +5V | [X]5v    -| A |-               9[X]~| LED Red
+                GND | [X]GND   -| R |-               8[ ] | 
+                    | [ ]GND   -| D |-                    |
+                    | [ ]Vin   -| U |-               7[ ] |
+                    |          -| I |-               6[X]~| Pad Port Pin 9
+     Pad Port Pin 1 | [X]A0    -| N |-               5[X]~| Pad Port Pin 6
+     Pad Port Pin 2 | [X]A1    -| O |-               4[X] | Pad Port Pin 4
+          Reset Out | [X]A2     +---+           INT1/3[X]~| Pad Port Pin 3
+           Reset In | [X]A3                     INT0/2[X] | Pad Port Pin 7
+ JP3/4 (Video Mode) | [X]A4/SDA  RST SCK MISO     TX>1[ ] |
+   JP1/2 (Language) | [X]A5/SCL  [ ] [ ] [ ]      RX<0[ ] |
+                    |            [ ] [ ] [ ]              |
+                    |  UNO_R3    GND MOSI 5V  ____________/
+                    \_______________________/
+```
+(Arduino ASCII-Art pinout courtesy of [BusyDuckMan](http://busyducks.com/ascii-art-arduinos))
+
+
                     ,-----_-----.
                     |1     A5 28| JP1/2 (Language)
                     |2   0 A4 27| JP3/4 (Video Mode)
