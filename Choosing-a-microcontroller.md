@@ -6,7 +6,7 @@ If you are not too much into the Arduino world, this variety can be confusing, s
 
 * **If you have to buy a new chip from scratch** I'd strongly recommend getting an
 **Arduino Nano**, since:
-  * It is cheap (Non-official clones are 2-3 EUR straight from China, shipping included!).
+  * It is cheap (Unofficial clones are 2-3 EUR straight from China, shipping included!).
   * It has plenty of pins, which means it supports all the features.
   * It has an embedded USB port and serial converter, allowing for easy upgrades (and debugging, in case).
 
@@ -47,30 +47,9 @@ The connection layout is derived from that of the Seb/D4s mod, so that **if you 
                   `-----------'
 ```
 
-### ATtiny261/461/861
-**On ATtinyX61 all features are supported**. We even read all buttons with a single instruction.
+### Full Arduino Board
+**On a full Arduino board all features are supported**.
 
-_Tech note: The connection layout puts the SELECT signal on the INT1 pin. This will probably be needed if we ever want to read 6-button pads. LED is connected to PWM-capable pins._
-```
-                    ,-----_-----.
-           Reset In |1   9  0 20| Pad Port Pin 1
-            LED Red |2   8  1 19| Pad Port Pin 2
-          Reset Out |3   7  2 18| Pad Port Pin 7
-          LED Green |4   6 14 17| Pad Port Pin 3
-                +5V |5        16| GND
-                GND |6        15| +5V
- JP3/4 (Video Mode) |7   5 10 14| Pad Port Pin 4
-           LED Blue |8   4 11 13| Pad Port Pin 6
-   JP1/2 (Language) |9   3 12 12| Pad Port Pin 9
-                    |10(15)13 11|
-                    `-----------'
-```
-
-### Arduino (or bare ATmega168/328)
-**On a full Arduino board (or just MCU) all features are supported**.
-
-_Tech note: Unfortunately, there is no single port whose pins are all available, so we resort again to reading UP and DOWN from a different port. Technically we could use PORTD, but since working on a full Arduino board is mainly useful to get debugging messages through the serial port, we don't do that (PD0/1 are used for hardware serial). But if you put a single ATmega328 on a board and use its internal clock you also get a full PORTB, so we might support that in the future. On a side note, PORTD also has INT1 on pin2, so we could easily use the X61 read function for 6-button pads..._
-```
                     ,-----_-----.
                     |1     A5 28| JP1/2 (Language)
                     |2   0 A4 27| JP3/4 (Video Mode)
