@@ -50,6 +50,9 @@ The connection layout is derived from that of the Seb/D4s mod, so that **if you 
 ### Full Arduino Board
 **On a full Arduino board all features are supported**.
 
+*All Arduino ASCII-Art below courtesy of [BusyDuckMan](http://busyducks.com/ascii-art-arduinos))*
+
+#### Arduino Uno
 ```
                     +----[PWR]-------------------| USB |--+
                     |                            +-----+  |
@@ -77,9 +80,61 @@ The connection layout is derived from that of the Seb/D4s mod, so that **if you 
                     |  UNO_R3    GND MOSI 5V  ____________/
                     \_______________________/
 ```
-(Arduino ASCII-Art pinout courtesy of [BusyDuckMan](http://busyducks.com/ascii-art-arduinos))
 
+### Arduino Nano
+```
+                                 +-----+
+                    +------------| USB |------------+
+                    |            +-----+            |
+     (Built-in LED) | [ ]D13/SCK        MISO/D12[ ] |
+                    | [ ]3.3V           MOSI/D11[X]~| LED Blue
+                    | [ ]V.ref     ___    SS/D10[X]~| LED Green
+     Pad Port Pin 1 | [X]A0       / N \       D9[X]~| LED Red
+     Pad Port Pin 2 | [X]A1      /  A  \      D8[ ] |
+          Reset Out | [X]A2      \  N  /      D7[ ] |
+           Reset In | [X]A3       \_0_/       D6[X]~| Pad Port Pin 9
+ JP3/4 (Video Mode) | [X]A4/SDA               D5[X]~| Pad Port Pin 6
+   JP1/2 (Language) | [X]A5/SCL               D4[X] | Pad Port Pin 4
+                    | [ ]A6              INT1/D3[X]~| Pad Port Pin 3
+                    | [ ]A7              INT0/D2[X] | Pad Port Pin 7
+                +5V | [X]5V                  GND[X] | GND
+                    | [ ]RST                 RST[ ] |
+                    | [ ]GND   5V MOSI GND   TX1[ ] |
+                    | [ ]Vin   [ ] [ ] [ ]   RX0[ ] |
+                    |          [ ] [ ] [ ]          |
+                    |          MISO SCK RST         |
+                    | NANO-V3                       |
+                    +-------------------------------+
+```
 
+### Arduino Pro Mini
+```
+		                  D0   D1   RST
+		   GND  GND  VCC  RX   TX   /DTR
+        +--------------------------------+
+        |  [ ]  [ ]  [ ]  [ ]  [ ]  [ ]  |
+        |              FTDI              |
+    D1  | [ ]1/TX                 RAW[ ] |    
+    D0  | [ ]0/RX                 GND[ ] |    
+        | [ ]RST        SCL/A5[ ] RST[ ] |   C6
+        | [ ]GND        SDA/A4[ ] VCC[ ] |    
+    D2  | [ ]2/INT0    ___         A3[ ] |   C3
+    D3  |~[ ]3/INT1   /   \        A2[ ] |   C2
+    D4  | [ ]4       /PRO  \       A1[ ] |   C1
+    D5  |~[ ]5       \ MINI/       A0[ ] |   C0
+    D6  |~[ ]6        \___/    SCK/13[ ] |   B5
+    D7  | [ ]7          A7[ ] MISO/12[ ] |   B4
+    B0  | [ ]8          A6[ ] MOSI/11[ ]~|   B3
+    B1  |~[ ]9                  SS/10[ ]~|   B2
+        |           [RST-BTN]            |    
+        +--------------------------------+  
+```
+
+### Standalone ATmega168/328
+
+To use this you will have to set the fuses so that it runs on the internal 8 MHz clock.
+
+```
                     ,-----_-----.
                     |1     A5 28| JP1/2 (Language)
                     |2   0 A4 27| JP3/4 (Video Mode)
