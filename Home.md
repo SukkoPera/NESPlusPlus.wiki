@@ -9,7 +9,7 @@ It has the following features:
   - Control your NESRGB add-on board: turn it on or off and set your palette of choice from the Player 1 controller pad: Press **Select + Start + Down** to turn it on/off or **Select + Start + Left/Right** to cycle through palettes.
   - Alternatively, palettes can be switched through the **Reset button: Keep pushed**.
   - The last used palette is automatically saved and reused at power up.
-  - Supports a single led, common-anode or common-cathode dual or RGB LEDs to indicate the current mode (Almost any color can be used when PWM pins are available).
+  - Supports a single led, common-anode or common-cathode dual or RGB LEDs to indicate the current palette (Almost any color can be used when PWM pins are available).
 - **CIC on/off toggling**: So you want to **play games from a different region**, but you already feel nostalgic for that blinking power led? No problem, just turn your NES's CIC chip on or off at will through the **Reset button**, just quickly **press it twice** or through the Player 1 controller: Press **Select + Start + Up**.
 - Uses **cheap *Atmel AVR* microcontrollers**.
   - Can be **flashed on different chips** (ATtiny's, ATmega's, or **even a full Arduino** board).
