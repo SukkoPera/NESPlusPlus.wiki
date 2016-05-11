@@ -19,3 +19,6 @@
  A description of the NES controller protocol can be found at the following pages:
  - http://www.mit.edu/~tarvizo/nes-controller.html
  - http://wiki.nesdev.com/w/index.php/Standard_controller
+ - http://www.gamesx.com/controldata/snesdat.htm
+ - http://www.gamefaqs.com/snes/916396-super-nintendo/faqs/5395
+ - https://kalshagar.wikispaces.com/Around+a+SNES
