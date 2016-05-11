@@ -12,7 +12,7 @@
 
  The Famicom does not even have a CIC chip, so there is no need to turn it off.
 
- NES++ could still be used for IGR, though. An ATtiny84 would suffice for this, and I'm pretty sure it would work. The only drawback is that I have no wiring scheme, so you are really on your own here. Thus, if you manage to install NES++ in a Famicom, please provide pictures or drawings, so that I can put them here for the benefit of the whole community.
+ NES++ could still be used for IGR, though. An ATtiny25 would suffice for this, and I'm pretty sure it would work. The only drawback is that I have no wiring scheme, so you are really on your own here. Thus, if you manage to install NES++ in a Famicom, please provide pictures or drawings, so that I can put them here for the benefit of the whole community.
 
 1. How does the NES controller protocol work?
 
