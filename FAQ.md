@@ -16,7 +16,7 @@
 
 1. How does the NES controller protocol work?
 
- A description of the NES controller protocol can be found at the following pages:
+ A description of the (S)NES controller protocol can be found at the following pages:
  - http://www.mit.edu/~tarvizo/nes-controller.html
  - http://wiki.nesdev.com/w/index.php/Standard_controller
  - http://www.gamesx.com/controldata/snesdat.htm
