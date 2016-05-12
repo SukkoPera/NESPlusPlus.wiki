@@ -14,8 +14,6 @@ If you are not too much into the Arduino world, this variety can be confusing, s
 
 * An **ATtiny85** (or 45A or 25A if you can find them cheaper) is perfect if you are only interested in Reset-From-Pad and/or CIC control.
 
-# FIXME: Change MegaDrive++ schematics to NES++
-
 ## Supported Targets
 If you plan to do firmware updates in the future **it is strongly recommended to mount the chip in a socket**, so that you can easily remove it and reflash it. In-system programming is theoretically possible but has not been tested, so **if you use it, you do so at your own risk**.
 
@@ -159,7 +157,7 @@ Arduino Pro Mini does not have an onboard USB <-> Serial converter, so you will 
                    | [ ]0/RX                 GND[X] | GND   
                    | [ ]RST        SCL/A5[ ] RST[ ] |
                    | [ ]GND        SDA/A4[ ] VCC[X] | VCC = +5V
-                   | [ ]2/INT0    ___         A3[X] | 
+                   | [ ]2/INT0    ___         A3[ ] | 
            LED Red |~[X]3/INT1   /   \        A2[X] | NESRGB Pad 3
       CIC Lock/Key | [X]4       /PRO  \       A1[X] | NESRGB Pad 2
          LED Green |~[X]5       \ MINI/       A0[X] | NESRGB Pad 1
