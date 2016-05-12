@@ -46,7 +46,7 @@ In all diagrams below, outer pin number are referred to the physical chip pins, 
           LED Red |3   1  9 12| NESRGB Pad 2
                   |4 (11) 8 11| NESRGB Pad 1
         LED Green |5   2  7 10| Reset Out
-          LED Blue|6   3  6  9| Controller Clock
+         LED Blue |6   3  6  9| Controller Clock
   Controller Data |7   4  5  8| Reset In
                   `-----------'
 ```
@@ -80,7 +80,7 @@ Note that you **MUST** connect both grounds (pins 8 and 22) and both VCCs (pins 
 ### Arduino Boards
 **On Arduino boards all features are supported**.
 
-All the boards below are essentially similar with respect to the hardware and software. What changes is basically only the form factor. An Arduino Duemilanove/Uno board is pretty big and, while there is quite a lot of space inside the Mega Drive/Genesis for it to fit, using a Nano or Pro Mini is a better choice. The Nano and Pro Mini are also very similar, the main difference being that the former has an onboard USB connector that makes it easy to load/update the firmware, while the latter requires an external adapter.
+All the boards below are essentially similar with respect to the hardware and software. What changes is basically only the form factor. An Arduino Duemilanove/Uno board is pretty big and, while there is quite a lot of space inside the NES for it to fit, using a Nano or Pro Mini is a better choice. The Nano and Pro Mini are also very similar, the main difference being that the former has an onboard USB connector that makes it easy to load/update the firmware, while the latter requires an external adapter.
 
 **Be careful with the powering of these boards**: All diagrams below assume that power is provided straight to the +5V pin each of these boards has. There are a few reasons why it would be better to power them through the Vin/Raw pin, connecting it straight to power supply input, as all boards have their own voltage regulator.
 
