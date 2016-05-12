@@ -27,7 +27,7 @@ Note that **all chips should be installed with a 0.1uf capacitor between Vcc and
 In all diagrams below, outer pin number are referred to the physical chip pins, while inner pin numbers are Arduino "logical" pin numbers.
 
 #### ATtiny 25/45/85
-ATtinyX5's only support Reset-From-Pad and CIC control.
+**ATtinyX5's only support Reset-From-Pad and CIC control**.
 ```
                  ,-----_-----.
                  |1 (5)     8| +5V
