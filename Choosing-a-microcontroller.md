@@ -10,10 +10,9 @@ If you are not too much into the Arduino world, this variety can be confusing, s
   * It has plenty of pins, which means it supports all the features.
   * It has an embedded USB port and serial converter, allowing for easy upgrades (and debugging, in case).
 
-* An **ATtiny84** is also **a good choice**, if you prefer sticking to a single chip,
-as it has just enough I/O pins and supports all features. It also has extra flash memory allowing for possible future upgrades.
+* An **ATtiny84A** (or 44A if you can find it cheaper, even the models without that trailing _A_ will probably work) is also **a good choice**, if you prefer sticking to a single chip, as it has just enough I/O pins and supports all features. The 84A has extra flash memory allowing for possible future upgrades.
 
-* An **ATtiny85** is perfect if you are only interested in Reset-From-Pad and/or CIC control.
+* An **ATtiny85** (or 45A or 25A if you can find them cheaper) is perfect if you are only interested in Reset-From-Pad and/or CIC control.
 
 # FIXME: Change MegaDrive++ schematics to NES++
 
@@ -25,60 +24,37 @@ All diagrams below for ATtiny chips are based on [ATTinyCore](https://github.com
 
 Note that **all chips should be installed with a 0.1uf capacitor between Vcc and Ground**, as close to the chip as possible. Where there is more than one Vcc pin, all must have a capacitor. To be honest, I have always omitted this capacitor and never encountered any problems, but YMMV. No other specific hardware is needed.
 
-[s]To get the code to fit on the smallest version of the chips (i.e. those with only 2 KB flash) some features are automatically disabled in order to save flash space: support for the RGB led is replaced with that for a single led, which is flashed a number of times according to the newly selected video mode. On ATtiny24 the only-save-video-mode-if-changed feature is disabled as well. This will wear out EEPROM a bit more quickly but it will still take ages ;).[/s]
+~~To get the code to fit on the smallest version of the chips (i.e. those with only 2 KB flash) some features are automatically disabled in order to save flash space: support for the RGB led is replaced with that for a single led, which is flashed a number of times according to the newly selected video mode. On ATtiny24 the only-save-video-mode-if-changed feature is disabled as well. This will wear out EEPROM a bit more quickly but it will still take ages ;).~~
 
 In all diagrams below, outer pin number are referred to the physical chip pins, while inner pin numbers are Arduino "logical" pin numbers.
 
 #### ATtiny 25/45/85
-ATtinyX5's only support Reset-From-Pad.
+ATtinyX5's only support Reset-From-Pad and CIC control.
 ```
                  ,-----_-----.
                  |1 (5)     8| +5V
-        Reset In |2   3  2  7| Pad Port Pin 7
-       Reset Out |3   4  1  6| Pad Port Pin 9
-             GND |4      0  5| Pad Port Pin 6
+    CIC Lock/Key |2   3  2  7| Controller Clock
+       Reset Out |3   4  1  6| Reset In
+             GND |4      0  5| Controller Data
                  `-----------'
 ```
 
-#### ATtiny24/44/84(A)
-**On ATtinyX4's most features are supported**. The only exception is that **RIGHT and LEFT cannot be used**, so we resort to using UP and DOWN to cycle through the available modes.
-
-The connection layout is derived from that of the Seb/D4s mod, so that **if you already have a properly-wired socket in you console, you will just need to add a few wires** and replace the chip to get the new features. The wires to be added are all those coming from the controller pad port.
+#### ATtiny44/84(A)
+**On ATtinyX4's all features are supported**.
 ```
                   ,-----_-----.
               +5V |1        14| GND
-   Pad Port Pin 1 |2   0 10 13| Reset In
-   Pad Port Pin 2 |3   1  9 12| Pad Port Pin 6
-                  |4 (11) 8 11| Pad Port Pin 9
-          LED Red |5   2  7 10| JP1/2 (Language)
-        LED Green |6   3  6  9| JP3/4 (Video Mode)
-   Pad Port Pin 7 |7   4  5  8| Reset Out
+     CIC Lock/Key |2   0 10 13| NESRGB Pad 3
+          LED Red |3   1  9 12| NESRGB Pad 2
+                  |4 (11) 8 11| NESRGB Pad 1
+        LED Green |5   2  7 10| Reset Out
+          LED Blue|6   3  6  9| Controller Clock
+  Controller Data |7   4  5  8| Reset In
                   `-----------'
 ```
 
-#### ATtiny261/461/861
-**On ATtinyX61's all features are supported**. We even read all buttons with a single instruction.
-
-Tech note: The connection layout puts the SELECT signal on the INT1 pin. This will probably be needed if we ever want to read 6-button pads. LED is connected to PWM-capable pins.
-
-```
-                    ,-----_-----.
-           Reset In |1   9  0 20| Pad Port Pin 1
-            LED Red |2   8  1 19| Pad Port Pin 2
-          Reset Out |3   7  2 18| Pad Port Pin 7
-          LED Green |4   6 14 17| Pad Port Pin 3
-                +5V |5        16| GND
-                GND |6        15| +5V
- JP3/4 (Video Mode) |7   5 10 14| Pad Port Pin 4
-           LED Blue |8   4 11 13| Pad Port Pin 6
-   JP1/2 (Language) |9   3 12 12| Pad Port Pin 9
-                    |10(15)13 11|
-                    `-----------'
-```
-
-
 #### ATmega88/168/328
-**This is not an officially supported target at the moment**, but it would be trivial to add. You can use it with the normal Arduino pin-mapping though (see below), but the real bonus here is that running the 328 on its internal 8 MHz clock (unlike they do on Arduino boards), we also get access to the full PORTB, allowing us to read all buttons at once.
+**This is not an officially supported target at the moment**.
 
 Support for the 328@8Mhz in the IDE can be found in the [Optiboot](https://github.com/Optiboot/optiboot) package, for instance.
 
@@ -86,20 +62,20 @@ Note that you **MUST** connect both grounds (pins 8 and 22) and both VCCs (pins 
 
 ```
                     ,-----_-----.
-                    |1     A5 28| JP1/2 (Language)
-                    |2   0 A4 27| JP3/4 (Video Mode)
-                    |3   1 A3 26| Reset In
-     Pad Port Pin 7 |4   2 A2 25| Reset Out
-     Pad Port Pin 3 |5   3 A1 24| Pad Port Pin 2
-     Pad Port Pin 4 |6   4 A0 23| Pad Port Pin 1
+                    |1     A5 28|
+                    |2   0 A4 27|
+                    |3   1 A3 26|
+                    |4   2 A2 25| NESRGB Pad 3
+            LED Red |5   3 A1 24| NESRGB Pad 2
+       CIC Lock/Key |6   4 A0 23| NESRGB Pad 1
                 +5V |7        22| GND
                 GND |8        21|
                     |9        20| +5V
-                    |10    13 19| (Built-in LED)
-     Pad Port Pin 6 |11  5 12 18|
-     Pad Port Pin 9 |12  6 11 17| LED Blue
-                    |13  7 10 16| LED Green
-                    |14  8  9 15| LED Red
+                    |10    13 19| Controller Clock
+          LED Green |11  5 12 18| Reset In
+           LED Blue |12  6 11 17| Controller Data
+         Single Led |13  7 10 16| GND (Very important!)
+          Reset Out |14  8  9 15| Pad Led (Optional)
                     `-----------'
 ```
 
@@ -109,8 +85,6 @@ Note that you **MUST** connect both grounds (pins 8 and 22) and both VCCs (pins 
 All the boards below are essentially similar with respect to the hardware and software. What changes is basically only the form factor. An Arduino Duemilanove/Uno board is pretty big and, while there is quite a lot of space inside the Mega Drive/Genesis for it to fit, using a Nano or Pro Mini is a better choice. The Nano and Pro Mini are also very similar, the main difference being that the former has an onboard USB connector that makes it easy to load/update the firmware, while the latter requires an external adapter.
 
 **Be careful with the powering of these boards**: All diagrams below assume that power is provided straight to the +5V pin each of these boards has. There are a few reasons why it would be better to power them through the Vin/Raw pin, connecting it straight to power supply input, as all boards have their own voltage regulator.
-
-Tech note: Unfortunately, on all these boards there is no single I/O port whose pins are all available, so we resort again to reading UP and DOWN from a different port. Technically we could use PORTD, but since working on a full Arduino board is mainly useful to get debugging messages through the serial port, we don't do that (PD0/1 are used for hardware serial).
 
 *All Arduino ASCII-Art in this section courtesy of [BusyDuckMan](http://busyducks.com/ascii-art-arduinos).*
 
