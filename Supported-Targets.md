@@ -2,16 +2,14 @@
 
 If you plan to do firmware updates in the future **it is strongly recommended to mount the chip in a socket**, so that you can easily remove it and reflash it. In-system programming is theoretically possible but has not been tested, so **if you use it, you do so at your own risk**.
 
-### Stand-alone Chips
+## Stand-alone Chips
 All diagrams below for ATtiny chips are based on [ATTinyCore](https://github.com/SpenceKonde/ATTinyCore). Probably other cores will work as well, but you might have to adjust pin numbers and #defines, so please stick to ATTinyCore.
 
 Note that **all chips should be installed with a 0.1uf capacitor between Vcc and Ground**, as close to the chip as possible. Where there is more than one Vcc pin, all must have a capacitor. To be honest, I have always omitted this capacitor and never encountered any problems, but YMMV. No other specific hardware is needed.
 
-~~To get the code to fit on the smallest version of the chips (i.e. those with only 2 KB flash) some features are automatically disabled in order to save flash space: support for the RGB led is replaced with that for a single led, which is flashed a number of times according to the newly selected video mode. On ATtiny24 the only-save-video-mode-if-changed feature is disabled as well. This will wear out EEPROM a bit more quickly but it will still take ages ;).~~
-
 In all diagrams below, outer pin number are referred to the physical chip pins, while inner pin numbers are Arduino "logical" pin numbers.
 
-#### ATtiny 25/45/85
+### ATtiny 25/45/85
 **ATtinyX5's only support Reset-From-Pad and CIC control**.
 ```
                  ,-----_-----.
@@ -22,7 +20,7 @@ In all diagrams below, outer pin number are referred to the physical chip pins, 
                  `-----------'
 ```
 
-#### ATtiny44/84(A)
+### ATtiny44/84(A)
 **On ATtinyX4's all features are supported**.
 ```
                   ,-----_-----.
@@ -62,7 +60,7 @@ Note that you **MUST** connect both grounds (pins 8 and 22) and both VCCs (pins 
                     `-----------'
 ```
 
-### Arduino Boards
+## Arduino Boards
 **On Arduino boards all features are supported**.
 
 All the boards below are essentially similar with respect to the hardware and software. What changes is basically only the form factor. An Arduino Duemilanove/Uno board is pretty big and, while there is quite a lot of space inside the NES for it to fit, using a Nano or Pro Mini is a better choice. The Nano and Pro Mini are also very similar, the main difference being that the former has an onboard USB connector that makes it easy to load/update the firmware, while the latter requires an external adapter.
@@ -71,7 +69,7 @@ All the boards below are essentially similar with respect to the hardware and so
 
 *All Arduino ASCII-Art in this section courtesy of [BusyDuckMan](http://busyducks.com/ascii-art-arduinos).*
 
-#### Arduino Duemilanove/Uno
+### Arduino Duemilanove/Uno
 ```
                     +----[PWR]-------------------| USB |--+
                     |                            +-----+  |
@@ -100,7 +98,7 @@ All the boards below are essentially similar with respect to the hardware and so
                     \_______________________/
 ```
 
-#### Arduino Nano
+### Arduino Nano
 ```
                                  +-----+
                     +------------| USB |------------+
@@ -126,7 +124,7 @@ All the boards below are essentially similar with respect to the hardware and so
                     +-------------------------------+
 ```
 
-#### Arduino Pro Mini
+### Arduino Pro Mini
 
 Arduino Pro Mini does not have an onboard USB <-> Serial converter, so you will have to use an external one (or ICSP) to program it. That's what the pins on the top are meant for.
 
