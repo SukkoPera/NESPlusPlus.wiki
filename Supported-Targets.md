@@ -1,4 +1,4 @@
-**NES++ can run on several microcontrollers**, supporting different subsets of functionalities. It can probably be ported to many others with little effort, thanks to the flexibility of the Arduino platform. Here you can find a list of the currently supported target microcontrollers. If you don't know how to choose, please have a look at the [Choosing a microcontroller] page.
+**NES++ can run on several microcontrollers**, supporting different subsets of functionalities. It can probably be ported to many others with little effort, thanks to the flexibility of the Arduino platform. Here you can find a list of the currently supported target microcontrollers. If you don't know how to choose, please have a look at the [[Choosing a microcontroller]] page.
 
 If you plan to do firmware updates in the future **it is strongly recommended to mount the chip in a socket**, so that you can easily remove it and reflash it. In-system programming is theoretically possible but has not been tested, so **if you use it, you do so at your own risk**.
 
