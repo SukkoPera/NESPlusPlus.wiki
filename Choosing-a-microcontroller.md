@@ -10,9 +10,9 @@ If you are not too much into the Arduino world, this variety can be confusing, s
   * It has plenty of pins, which means it supports all the features.
   * It has an embedded USB port and serial converter, allowing for easy upgrades (and debugging, in case).
 
-* An **ATtiny84A** (or 44A if you can find it cheaper, even the models without that trailing _A_ will probably work) is also **a good choice**, if you prefer sticking to a single chip, as it has just enough I/O pins and supports all features. The 84A has extra flash memory allowing for possible future upgrades.
+* An **ATtiny84A** (or 44A if you can find it cheaper, even the models without the trailing _A_ will probably work) is also **a good choice**, if you prefer sticking to a single chip, as it has just enough I/O pins and supports all features. The 84A has extra flash memory allowing for possible future upgrades.
 
-* An **ATtiny85** (or 45A or 25A if you can find them cheaper) is perfect if you are only interested in Reset-From-Pad and/or CIC control.
+* An **ATtiny85** (or 45 or 25 if you can find them cheaper) is perfect if you are only interested in Reset-From-Pad and/or CIC control.
 
 ## Supported Targets
 If you plan to do firmware updates in the future **it is strongly recommended to mount the chip in a socket**, so that you can easily remove it and reflash it. In-system programming is theoretically possible but has not been tested, so **if you use it, you do so at your own risk**.
