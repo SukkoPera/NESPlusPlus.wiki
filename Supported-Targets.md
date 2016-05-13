@@ -34,7 +34,7 @@ In all diagrams below, outer pin number are referred to the physical chip pins, 
                   `-----------'
 ```
 
-#### ATmega88/168/328
+### ATmega88/168/328
 **This is not an officially supported target at the moment**.
 
 Support for the 328@8Mhz in the IDE can be found in the [Optiboot](https://github.com/Optiboot/optiboot) package, for instance.
