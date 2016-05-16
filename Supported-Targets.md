@@ -116,8 +116,8 @@ All the boards below are essentially similar with respect to the hardware and so
                     | [ ]A7              INT0/D2[ ] |
                 +5V | [X]5V                  GND[X] | GND
                     | [ ]RST                 RST[ ] |
-                    | [ ]GND   5V MOSI GND   TX1[ ] |
-                    | [ ]Vin   [ ] [ ] [ ]   RX0[ ] |
+                    | [ ]GND   5V MOSI GND   RX0[ ] |
+                    | [ ]Vin   [ ] [ ] [ ]   TX1[ ] |
                     |          [ ] [ ] [ ]          |
                     |          MISO SCK RST         |
                     | NANO-V3                       |
