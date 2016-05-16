@@ -10,7 +10,6 @@ TBD
  * WARNING - ACHTUNG - ATTENZIONE - ATTENTION - ATENCION - WAARSCHUWING - UWAGA!
  *******************************************************************************/
 ```
-
 **Please BE CAREFUL here, as you risk DESTROYING YOUR NESRGB! Only proceed if you understand what you are doing!**
 
 The NES works at 5V, so our chip must work at that voltage to read its signals, while the Altera FPGA on the NESRGB uses 3.3V, so we must do some kind of level shifting.
@@ -23,16 +22,23 @@ The safe choice is to use a second chip that takes care of shifting the voltage 
   - HV must be connected to +5V
   - LV must be connected to +3.3V (You can take this from the NESRGB board)
   - Finally one of the GND lines must be connected to the NES/NESRGB ground (they are the same)
-- [74LVX125](https://www.fairchildsemi.com/datasheets/74/74LVX125.pdf): This is a quad buffer with 5V-tolerant inputs Wiring:
+- [74LVX125](https://www.fairchildsemi.com/datasheets/74/74LVX125.pdf): This is a quad buffer with 5V-tolerant inputs. Wiring:
   - Lines coming from the chip go to A0/A1/A2
   - The corresponding O1/O2/O3 lines go to the NESRGB pads
   - OE1/OE2/OE3 must be connected to ground
   - Vcc must be connected to +3.3V (You can take this from the NESRGB board)
   - GND must be connected to the NES/NESRGB ground (they are the same)
-- CD4504BE CMOS-to-CMOS level shifter.
+- [CD4504BE](http://www.ti.com/lit/ds/symlink/cd4504b.pdf): We can use this chip in its CMOS-to-CMOS level shifting configuration:
+  - Lines coming from the chip go to Ain/Bin/Cin
+  - The corresponding Aout/Bout/Cout lines go to the NESRGB pads
+  - SELECT must be connected to ground
+  - Vcc must be connected to +5V
+  - Vcc must be connected to +3.3V (You can take this from the NESRGB board)
+  - Vss must be connected to the NES/NESRGB ground (they are the same)
 - [2 MOSFETs](http://www.hobbytronics.co.uk/mosfet-voltage-level-converter)
+- 3.3V Zener (BZX55C3V3) + series resistor (220 ohm should be fine): http://www.daycounter.com/Circuits/Level-Translators/Level-Translators.phtml
+![](http://i2.wp.com/jamesreubenknowles.com/wp-content/uploads/2013/03/strategy11.png?resize=375%2C181)
 - 2-3 series diodes
-- 3.3V Zener (BZX55C3V3) + series resistor (220 ohm should be fine)
 
 If you have used one of these solutions, UNCOMMENT the `USE_LEVEL_SHIFTER` #define in the code, but please please please **MAKE SURE THAT NO MORE THAN 3.3V ARE PUT ON THE NESRGB PALETTE INPUTS!**
 
