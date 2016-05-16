@@ -37,7 +37,7 @@ The safe choice is to use a second chip that takes care of shifting the voltage 
   - Vss must be connected to the NES/NESRGB ground (they are the same)
 - [2 MOSFETs](http://www.hobbytronics.co.uk/mosfet-voltage-level-converter)
 - 3.3V Zener (BZX55C3V3) + series resistor (220 ohm should be fine): http://www.daycounter.com/Circuits/Level-Translators/Level-Translators.phtml
-![](http://i2.wp.com/jamesreubenknowles.com/wp-content/uploads/2013/03/strategy11.png?resize=375%2C181)
+![AAA](http://i2.wp.com/jamesreubenknowles.com/wp-content/uploads/2013/03/strategy11.png)
 - 2-3 series diodes
 
 If you have used one of these solutions, UNCOMMENT the `USE_LEVEL_SHIFTER` #define in the code, but please please please **MAKE SURE THAT NO MORE THAN 3.3V ARE PUT ON THE NESRGB PALETTE INPUTS!**
