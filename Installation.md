@@ -37,16 +37,18 @@ The safe choice is to use a second chip that takes care of shifting the voltage 
 If you have used one of these solutions, UNCOMMENT the `USE_LEVEL_SHIFTER` #define in the code, but please please please **MAKE SURE THAT NO MORE THAN 3.3V ARE PUT ON THE NESRGB PALETTE INPUTS!**
 
 ### Alternative approach
-This is an alternative approach that was discussed [on the Arduino forums](See http://forum.arduino.cc/index.php?topic=335689.0). It allows interfacing the chip with the NESRGB directly, without any external components.
+This is an alternative approach that was discussed [on the Arduino forums](http://forum.arduino.cc/index.php?topic=335689.0). It allows interfacing the chip with the NESRGB directly, without any external components.
+
+**THIS SHOULD WORK BUT HAS NOT BEEN TESTED YET. USE IT AS YOUR OWN RISK!**
 
 The basic idea is that, since experience suggests that the NESRGB has internal pull-ups on the palette pins, emulating an open-collector output should work:
 - To set a pin to 1 we switch the pin to INPUT mode. It will go to high impedance mode and the FPGA will see 3.3V because of its internal pull-up.
 - To set a pin to 0 we switch the pin to OUTPUT mode. The AVR architecture guarantees that the pin will be at the LOW level.
 - The AVR architecture also guarantees that pins are configured as inputs at startup, so nothing bad should happen.
 
-**THIS SHOULD WORK BUT HAS NOT BEEN TESTED YET. USE IT AS YOUR OWN RISK!**
-
 If you want to use this strategy, leave the `USE_LEVEL_SHIFTER` #define COMMENTED.
 
 ## CIC Control
+
+TBD
 
