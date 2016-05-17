@@ -25,7 +25,7 @@ The safe choice is to use a second chip that takes care of shifting the voltage 
 - [74LVX125](https://www.fairchildsemi.com/datasheets/74/74LVX125.pdf): This is a quad buffer with 5V-tolerant inputs. Wiring:
   - Lines coming from the chip go to A<sub>0</sub>/A<sub>1</sub>/A<sub>2</sub>
   - The corresponding O<sub>0</sub>/O<sub>1</sub>/O<sub>2</sub> lines go to the NESRGB pads
-  - OE1/OE2/OE3 must be connected to ground
+  - OE<sub>1</sub>/OE<sub>2</sub>/OE<sub>3</sub> must be connected to ground
   - Vcc must be connected to +3.3V (You can take this from the NESRGB board)
   - GND must be connected to the NES/NESRGB ground (they are the same)
 - [CD4504BE](http://www.ti.com/lit/ds/symlink/cd4504b.pdf): We can use this chip in its CMOS-to-CMOS level shifting configuration:
