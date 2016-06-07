@@ -15,10 +15,10 @@ TBD
 The NES works at 5V, so our chip must work at that voltage to read its signals, while the Altera FPGA on the NESRGB uses 3.3V, so we must do some kind of level shifting.
 
 ### Level shifting
-The safe choice is to use a second chip that takes care of shifting the voltage levels. We can keep our chip running at 5V and just shift down the three lines going to the NESRGB. Some possibilities:
+The safe choice is to use a dedicated board/chip/component that takes care of shifting the voltage levels. We can keep our chip running at 5V and just shift down the three lines going to the NESRGB. Some possibilities:
 
 #### Multi-channel
-- [SparkFun Logic Level Converter](https://www.sparkfun.com/products/12009): This has 4 channels for a very affordable price, so it's the recommended choice if you are not too practical with electronics. There are also similar boards made in china for a fraction of that price. Wiring is simple:
+- [SparkFun Logic Level Converter](https://www.sparkfun.com/products/12009): This has 4 channels for a very affordable price, so it's the recommended choice if you are not too practical with electronics. There are also similar boards made in China for a fraction of that price. Wiring is simple:
   - Lines coming from the chip go to HV1/HV2/HV3
   - The corresponding LV1/LV2/LV3 lines go to the NESRGB pads
   - HV must be connected to +5V
@@ -41,11 +41,11 @@ The safe choice is to use a second chip that takes care of shifting the voltage 
 #### Single-channel
 The following solutions are single-channel only, so they must be built three times, one per input:
 
-- [Schottky diode](http://www.hobbytronics.co.uk/schottky-logic-level-conversion): A very simple and effective solution, provided that you have the right type of diode (1N5817 should be fine). Note that the pull-up resistor is already embedded on the NESRGB inputs, so you only need the diode.
+- [Schottky diode](http://www.hobbytronics.co.uk/schottky-logic-level-conversion): A very simple and effective solution, provided that you have the right type of diode (1N5817 should be fine). Note that the pull-up resistor is already embedded in the NESRGB inputs, so you only need the diode. Oh, and a normal (non-Schottky) diode might work as well, so you might as well give it a try.
 ![AAA](http://www.hobbytronics.co.uk/image/data/tutorial/diode-level-converter.jpg)
 - [3.3V Zener diode + series resistor](http://www.daycounter.com/Circuits/Level-Translators/Level-Translators.phtml): Use a BZX55C3V3 diode and a 220 ohm resistor.
 ![AAA](http://i2.wp.com/jamesreubenknowles.com/wp-content/uploads/2013/03/strategy11.png)
-- [MOSFET + pull-up resistor](http://www.hobbytronics.co.uk/mosfet-voltage-level-converter): This is actually the circuit that is implemented on the SparkFun converter. Note that the left pull-up resistor (R1) is already embedded on the NESRGB inputs, so you only need the right one (R2), and its actual value is not critical (probablu anything in the 1K-20K range will do).
+- [MOSFET + pull-up resistor](http://www.hobbytronics.co.uk/mosfet-voltage-level-converter): This is actually the circuit that is implemented on the SparkFun converter. Note that the left pull-up resistor (R1) is already embedded in the NESRGB inputs, so you only need the right one (R2), and its actual value is not critical (probably anything in the 1K-20K range will do).
 ![MOSFET Logic Level Converter](http://www.hobbytronics.co.uk/image/data/tutorial/mosfet_level_converter.jpg)
 - 2-3 series diodes: Just put in series as many diodes as needed, until the voltage drops to a safe level. Measure to be sure.
 
