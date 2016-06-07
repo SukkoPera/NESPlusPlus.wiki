@@ -6,7 +6,7 @@ TBD
 
 ## NESRGB Palette Control
 [[pics/warning.png]]
-# WARNING - ACHTUNG - ATTENZIONE - ATTENTION - ATENCION - WAARSCHUWING - UWAGA!
+### WARNING - ACHTUNG - ATTENZIONE - ATTENTION - ATENCION - WAARSCHUWING - UWAGA!
 
 **Please BE CAREFUL here, as you risk DESTROYING YOUR NESRGB! Only proceed if you understand what you are doing!**
 
