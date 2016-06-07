@@ -35,12 +35,13 @@ The safe choice is to use a second chip that takes care of shifting the voltage 
   - Vcc must be connected to +5V
   - Vcc must be connected to +3.3V (You can take this from the NESRGB board)
   - Vss must be connected to the NES/NESRGB ground (they are the same)
-- [Schottky diode](http://www.hobbytronics.co.uk/schottky-logic-level-conversion): A very simple and effective solution, provided that you have the right type of diode (1N5817 should be fine). Note that the pull-up resistor is already embedded on the NESRGB inputs, so you only need the diodes, one per input:
+- [Schottky diode](http://www.hobbytronics.co.uk/schottky-logic-level-conversion): A very simple and effective solution, provided that you have the right type of diode (1N5817 should be fine). Note that the pull-up resistor is already embedded on the NESRGB inputs, so you only need a diode, per input.
 ![AAA](http://www.hobbytronics.co.uk/image/data/tutorial/diode-level-converter.jpg)
-- [2 MOSFETs](http://www.hobbytronics.co.uk/mosfet-voltage-level-converter)
-- 3.3V Zener diode (BZX55C3V3) + series resistor (220 ohm should be fine): http://www.daycounter.com/Circuits/Level-Translators/Level-Translators.phtml
+- [3.3V Zener diode + series resistor](http://www.daycounter.com/Circuits/Level-Translators/Level-Translators.phtml): Use a BZX55C3V3 diode and a 220 ohm resistor.
 ![AAA](http://i2.wp.com/jamesreubenknowles.com/wp-content/uploads/2013/03/strategy11.png)
-- 2-3 series diodes: just put in series as many diodes as needed, until the voltage drops to a safe level. Measure it to be sure.
+- [MOSFET](http://www.hobbytronics.co.uk/mosfet-voltage-level-converter) + pull-up resistor: This is actually the circuit that is implemented on the SparkFun converter. Note that the left pull-up resistor (R1) is already embedded on the NESRGB inputs, so you only need the right one (R2), and the actual value is not that important. You will need to build this circuit once per input, so it might be a bit impratical.
+![MOSFET Logic Level Converter](http://www.hobbytronics.co.uk/image/data/tutorial/mosfet_level_converter.jpg)
+- 2-3 series diodes: Just put in series as many diodes as needed, until the voltage drops to a safe level. Measure it to be sure.
 
 If you have used one of these solutions, UNCOMMENT the `USE_LEVEL_SHIFTER` #define in the code, but please please please **MAKE SURE THAT NO MORE THAN 3.3V ARE PUT ON THE NESRGB PALETTE INPUTS!**
 
