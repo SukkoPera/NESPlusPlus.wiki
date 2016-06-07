@@ -45,7 +45,7 @@ The following solutions are single-channel only, so they must be built three tim
 ![AAA](http://www.hobbytronics.co.uk/image/data/tutorial/diode-level-converter.jpg)
 - [3.3V Zener diode + series resistor](http://www.daycounter.com/Circuits/Level-Translators/Level-Translators.phtml): Use a BZX55C3V3 diode and a 220 ohm resistor.
 ![AAA](http://i2.wp.com/jamesreubenknowles.com/wp-content/uploads/2013/03/strategy11.png)
-- [MOSFET + pull-up resistor](http://www.hobbytronics.co.uk/mosfet-voltage-level-converter): This is actually the circuit that is implemented on the SparkFun converter. Note that the left pull-up resistor (R1) is already embedded in the NESRGB inputs, so you only need the right one (R2), and its actual value is not critical (probably anything in the 1K-20K range will do).
+- [MOSFET + pull-up resistor](http://www.hobbytronics.co.uk/mosfet-voltage-level-converter): This is actually the circuit that is implemented on the SparkFun converter. Note that the left pull-up resistor (R1) is already embedded in the NESRGB inputs, so you only need the right one (R2), and its actual value is not critical (probably anything in the 1K-20K range will do).  
 ![MOSFET Logic Level Converter](http://www.hobbytronics.co.uk/image/data/tutorial/mosfet_level_converter.jpg)
 - 2-3 series diodes: Just put in series as many diodes as needed, until the voltage drops to a safe level. Measure to be sure.
 
@@ -71,5 +71,10 @@ If you want to use this strategy, leave the `USE_LEVEL_SHIFTER` #define COMMENTE
 
 ## CIC Control
 
-TBD
+In order to let NES++ toggle your CIC chip, you will need to disconnect its pin 4 from the NES board, lift it and solder a wire to it. The perfect solution would be to unsolder the whole CIC chip, solder a socket in its place and put the CIC on it, with pin 4 lifted, as in the following picture:  
+[[pics/cic01_s.jpg]]
+
+Note that unsoldering the CIC is a tough job, this **it is not recommended**. If you installed your NESRGB yourself, you probably had a hard time removing the PPU. Removing the CIC is even harder, as many of its pins are connected to a large ground plane, which carries the heat of your iron away. Notice the blue wire above? It's there because I broke a pin while removing my CIC, and I had to reconnect it as possible.
+
+Thus, **it is recommended to just cut CIC pin 4 as near as possible to the NES board** using some sharp cutter. There are tons of howtos and videos around on how to disable the CIC, but they all just break the pin away from the chip, which you cannot do, as **you are going to solder a wire to it once you have lifted it**, so be aware not to break it!
 
