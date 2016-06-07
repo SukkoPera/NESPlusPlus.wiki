@@ -5,12 +5,12 @@ To interface NES++ with your NES, you will need to solder a few wires. The actua
 TBD
 
 ## NESRGB Palette Control
-```
-/*******************************************************************************
- * WARNING - ACHTUNG - ATTENZIONE - ATTENTION - ATENCION - WAARSCHUWING - UWAGA!
- *******************************************************************************/
-```
+[[pics/warning.png]]
+# WARNING - ACHTUNG - ATTENZIONE - ATTENTION - ATENCION - WAARSCHUWING - UWAGA!
+
 **Please BE CAREFUL here, as you risk DESTROYING YOUR NESRGB! Only proceed if you understand what you are doing!**
+
+**If you proceed, you do so AT YOUR SOLE RISK AND WITHOUT WARRANTIES OF ANY KIND BY US, EXPRESSED OR IMPLIED. UNDER NO CIRCUMSTANCES ARE WE LIABLE FOR ANY DAMAGES**.
 
 The NES works at 5V, so our chip must work at that voltage to read its signals, while the Altera FPGA on the NESRGB uses 3.3V, so we must do some kind of level shifting.
 
