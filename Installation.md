@@ -22,20 +22,20 @@ The safe choice is to use a dedicated board/chip/component that takes care of sh
   - Lines coming from the chip go to HV1/HV2/HV3
   - The corresponding LV1/LV2/LV3 lines go to the NESRGB pads
   - HV must be connected to +5V
-  - LV must be connected to +3.3V (You can take this from the NESRGB board)
+  - LV must be connected to +3.3V (You can take this from the NESRGB board, see below)
   - Finally one of the GND lines must be connected to the NES/NESRGB ground (they are the same)
 - [74LVX125](https://www.fairchildsemi.com/datasheets/74/74LVX125.pdf): This is a quad buffer with 5V-tolerant inputs. Wiring:
   - Lines coming from the chip go to A<sub>0</sub>/A<sub>1</sub>/A<sub>2</sub>
   - The corresponding O<sub>0</sub>/O<sub>1</sub>/O<sub>2</sub> lines go to the NESRGB pads
   - OE<sub>1</sub>/OE<sub>2</sub>/OE<sub>3</sub> must be connected to ground
-  - Vcc must be connected to +3.3V (You can take this from the NESRGB board)
+  - Vcc must be connected to +3.3V
   - GND must be connected to the NES/NESRGB ground (they are the same)
 - [CD4504BE](http://www.ti.com/lit/ds/symlink/cd4504b.pdf): We can use this chip in its CMOS-to-CMOS level shifting configuration:
   - Lines coming from the chip go to A<sub>in</sub>/B<sub>in</sub>/C<sub>in</sub>
   - The corresponding A<sub>out</sub>/B<sub>out</sub>/C<sub>out</sub> lines go to the NESRGB pads
   - SELECT must be connected to ground
   - Vcc must be connected to +5V
-  - Vcc must be connected to +3.3V (You can take this from the NESRGB board)
+  - Vcc must be connected to +3.3V
   - Vss must be connected to the NES/NESRGB ground (they are the same)
 
 #### Single-channel
@@ -50,6 +50,12 @@ The following solutions are single-channel only, so they must be built three tim
 - 2-3 series diodes: Just put in series as many diodes as needed, until the voltage drops to a safe level. Measure to be sure.
 
 If you have used one of these solutions, UNCOMMENT the `USE_LEVEL_SHIFTER` #define in the code, but please please please **MAKE SURE THAT NO MORE THAN 3.3V ARE PUT ON THE NESRGB PALETTE INPUTS!**
+
+#### 3.3V Point
+
+Whenever a 3.3V voltage source is mentioned in the previous paragraph, it can be taken from the following point on the NESRGB board:
+[[pics/nesrgb_3v3_point.jpg]]
+
 
 ### Alternative approach
 This is an alternative approach that was discussed [on the Arduino forums](http://forum.arduino.cc/index.php?topic=335689.0). It allows interfacing the chip with the NESRGB directly, without any external components.
